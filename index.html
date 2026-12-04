@@ -123,15 +123,15 @@
             <div class="card-meta"><span class="project-number">02 / MODEL BEHAVIOR</span><span class="status status-documented"><span aria-hidden="true"></span> DOCUMENTED CASE</span></div>
             <div class="card-glyph glyph-continuity" aria-hidden="true"><span></span><span></span><span></span></div>
             <h3>Keeping continuity across AI changes</h3>
-            <p class="card-question">Can a new chat pick up an ongoing project and use the latest instructions?</p>
-            <p class="card-description">I documented a way to hand off ongoing work when a chat reaches its limit. First I check that the new chat can open the files. Then I give it a normal task and a correction that it needs to use again later.</p>
+            <p class="card-question">How much of a familiar assistant carries over when you change how you talk to it?</p>
+            <p class="card-description">Sage is an AI assistant I’ve worked with over time. Switching the model, changing its reasoning level, or moving between voice and text can make a familiar assistant feel like a different conversational partner. I look at what changes in its personality, how it responds, and what it remembers about our work.</p>
             <div class="tag-row"><span>Model behavior</span><span>Evidence handling</span></div>
-            <a class="case-link" href="https://github.com/samanthawebb21-lgtm/Project-42/blob/main/04_ANALYSIS/verifying-conversation-handoffs.md" target="_blank" rel="noopener noreferrer">Read the method and try the exercise <span aria-hidden="true">↗</span></a>
+            <a class="case-link" href="https://github.com/samanthawebb21-lgtm/Project-42/blob/main/04_ANALYSIS/verifying-conversation-handoffs.md" target="_blank" rel="noopener noreferrer">Read the continuity test method <span aria-hidden="true">↗</span></a>
             <details class="brief">
               <summary>What the evidence shows <span aria-hidden="true">+</span></summary>
               <div class="brief-content">
-                <p><strong>What I took from it:</strong> A delivery receipt tells me what arrived. Asking for a later output that uses the correction tells me whether the new chat can carry it into the work.</p>
-                <p><strong>Scope:</strong> The procedure checks observable work under recorded conditions. A familiar response can come from the context supplied to the new chat.</p>
+                <p><strong>What I check:</strong> Does it recall a decision we already made? Does it respond to a familiar situation the way I’d expect? After a handoff, I give it a correction and check that it uses the updated information in a later piece of work.</p>
+                <p><strong>Scope:</strong> I can document changes in how Sage responds and what it seems to remember. The cause, including what the system actually retained, can remain unknown.</p>
                 <p><a class="text-link" href="https://github.com/samanthawebb21-lgtm/Project-42/blob/main/04_ANALYSIS/cross-thread-continuity-and-satellite-boundary-2026-10-29.md" target="_blank" rel="noopener noreferrer">Related: How a notification chat was mistaken for the main conversation <span aria-hidden="true">↗</span></a></p>
               </div>
             </details>
