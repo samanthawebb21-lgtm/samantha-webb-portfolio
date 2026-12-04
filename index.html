@@ -43,7 +43,7 @@
         <div class="hero-copy">
           <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> INDEPENDENT PRACTICE <span class="eyebrow-separator">/</span> AI EVALUATION + OPERATIONS</div>
           <h1 id="hero-title">Testing how AI <em>behaves</em> in the real world<span class="period">.</span></h1>
-          <p class="hero-deck">I bring 10+ years of operations and technology experience to AI evaluation—testing model behavior in real workflows, documenting failures and edge cases, and using that evidence to improve human-AI collaboration. The better we understand what these systems can do, where they break, and how context shapes them, the better we can work with AI rather than simply issue commands or work around its limitations.</p>
+          <p class="hero-deck">I bring 10+ years of operations and technology experience to AI evaluation. I test how workflows break, document what happened, and turn those findings into clearer processes and training for the people using them.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#work">Explore selected work <span aria-hidden="true">↘</span></a>
             <a class="text-link" href="https://github.com/samanthawebb21-lgtm/Project-42" target="_blank" rel="noopener noreferrer">View public evidence <span aria-hidden="true">↗</span></a>
@@ -88,83 +88,83 @@
       <section class="work-section shell section-space" id="work" aria-labelledby="work-title">
         <div class="section-heading">
           <div><p class="section-kicker">SELECTED INVESTIGATIONS <span>01—04</span></p><h2 id="work-title">Work in the open<span class="period">.</span></h2></div>
-          <p>Project 42 is a working research archive. Published studies link to public sources; work still under review is labeled clearly. Each card separates what the evidence shows from what remains unresolved.</p>
+          <p>Project 42 is my independent research into how people and AI systems work together. These four case studies show the question I asked, what I found, and how far the evidence goes.</p>
         </div>
 
         <div class="work-grid">
-          <article class="work-card work-card-feature">
+          <article class="work-card work-card-feature" id="night-loop">
             <div class="feature-copy">
               <div class="card-meta"><span class="project-number">01 / AI RELIABILITY</span><span class="status status-public"><span aria-hidden="true"></span> PUBLIC RESULTS</span></div>
               <h3>Night Loop: testing failure modes in AI workflows</h3>
-              <p class="card-description">In a seven-run overnight experiment, Project 42 tested what happens when AI-driven tasks are stopped, retried, corrected, or resumed. The runs examined cancellation races, duplicate external effects, receipt identity, stale revisions, and cases where a clean internal record did not necessarily match what happened outside the system.</p>
+              <p class="card-description">Over seven scheduled test runs, I looked at what happens when an AI workflow is stopped, corrected, or retried. In one simulated crash-and-retry case, the task had two effects outside the task system even though the log recorded one completion.</p>
               <div class="tag-row"><span>Failure analysis</span><span>Agent reliability</span><span>Reproducible testing</span></div>
               <a class="case-link" href="https://github.com/samanthawebb21-lgtm/Project-42/blob/main/03_EXPERIMENTS/night-loop-2026-10-25/README.md" target="_blank" rel="noopener noreferrer">Read the public results <span aria-hidden="true">↗</span></a>
               <details class="brief">
-                <summary>Open research brief <span aria-hidden="true">+</span></summary>
+                <summary>What the evidence shows <span aria-hidden="true">+</span></summary>
                 <div class="brief-content">
-                  <p><strong>Verified:</strong> Seven isolated scheduled/local runs produced checkable artifacts and repeatable tests. Several safety properties reproduced across runs, while one crash/retry case demonstrated that two external effects could occur even when only one completion was recorded.</p>
-                  <p><strong>Boundary:</strong> The experiment does not establish continuous AI activity between runs or guarantee exactly-once external effects. Scheduled invocation is not the same thing as an agent remaining awake between tests.</p>
+                  <p><strong>What I took from it:</strong> When a workflow fails after sending an action, check the destination before retrying. A stop or retry button gives people a control, and the system still has to show what actually happened.</p>
+                  <p><strong>Scope:</strong> Each run started separately on a schedule. The duplicate was reproduced in a test, and the result does not tell us how often it happens in production.</p>
                 </div>
               </details>
             </div>
             <div class="feature-visual" aria-hidden="true">
-              <div class="feature-visual-head"><span>EXAMPLE TESTED FAILURE: STOP AFTER A TASK STARTS</span><span>● ● ●</span></div>
+              <div class="feature-visual-head"><span>EXAMPLE TEST: CRASH AFTER AN ACTION IS SENT</span><span>● ● ●</span></div>
               <div class="trace-stack">
-                <div><span>01</span><i></i><b>Task is sent</b><em>SENT</em></div>
-                <div><span>02</span><i></i><b>STOP is requested</b><em>STOP</em></div>
-                <div><span>03</span><i></i><b>The task may still finish</b><em>MAY FINISH</em></div>
-                <div><span>04</span><i></i><b>Verify what actually happened before reporting the result</b><em>VERIFY</em></div>
+                <div><span>01</span><i></i><b>Action is sent</b><em>SENT</em></div>
+                <div><span>02</span><i></i><b>Workflow crashes</b><em>CRASH</em></div>
+                <div><span>03</span><i></i><b>Retry repeats the action</b><em>RETRY</em></div>
+                <div><span>04</span><i></i><b>The task log shows one completion</b><em>LOGGED</em></div>
               </div>
-              <div class="feature-visual-foot"><span>REQUESTED OUTCOME</span><span>≠</span><span>VERIFIED OUTCOME</span></div>
+              <div class="feature-visual-foot"><span>TWO SIMULATED ACTIONS</span><span>≠</span><span>ONE LOGGED COMPLETION</span></div>
             </div>
           </article>
 
-          <article class="work-card work-card-small">
+          <article class="work-card work-card-small" id="continuity">
             <div class="card-meta"><span class="project-number">02 / MODEL BEHAVIOR</span><span class="status status-documented"><span aria-hidden="true"></span> DOCUMENTED CASE</span></div>
             <div class="card-glyph glyph-continuity" aria-hidden="true"><span></span><span></span><span></span></div>
             <h3>Keeping continuity across AI changes</h3>
-            <p class="card-question">What carries over when the model or conversation changes?</p>
-            <p class="card-description">Project 42 studies what changes when an AI conversation moves to a new model or thread, and what can be preserved so the working relationship doesn’t have to start from scratch each time. We compare behavior, memory, tone, and decision-making, then test whether preserved context can restore a familiar way of working without claiming that reconstruction proves the exact same underlying AI persisted.</p>
+            <p class="card-question">Can a new chat pick up an ongoing project and use the latest instructions?</p>
+            <p class="card-description">I documented a way to hand off ongoing work when a chat reaches its limit. First I check that the new chat can open the files. Then I give it a normal task and a correction that it needs to use again later.</p>
             <div class="tag-row"><span>Model behavior</span><span>Evidence handling</span></div>
-            <a class="case-link" href="https://github.com/samanthawebb21-lgtm/Project-42/blob/main/02_CASE_STUDIES/sage-continuity/README.md" target="_blank" rel="noopener noreferrer">Read the public case <span aria-hidden="true">↗</span></a>
+            <a class="case-link" href="https://github.com/samanthawebb21-lgtm/Project-42/blob/main/04_ANALYSIS/verifying-conversation-handoffs.md" target="_blank" rel="noopener noreferrer">Read the method and try the exercise <span aria-hidden="true">↗</span></a>
             <details class="brief">
-              <summary>Open research brief <span aria-hidden="true">+</span></summary>
+              <summary>What the evidence shows <span aria-hidden="true">+</span></summary>
               <div class="brief-content">
-                <p><strong>Documented:</strong> A private continuity packet, its reported origin, and a successful byte comparison between preserved copies.</p>
-                <p><strong>Boundary:</strong> Reconstructed language or behavior cannot, on its own, establish persistence of a particular subjective individual.</p>
+                <p><strong>What I took from it:</strong> A delivery receipt tells me what arrived. Asking for a later output that uses the correction tells me whether the new chat can carry it into the work.</p>
+                <p><strong>Scope:</strong> The procedure checks observable work under recorded conditions. A familiar response can come from the context supplied to the new chat.</p>
               </div>
             </details>
           </article>
 
-          <article class="work-card work-card-small">
+          <article class="work-card work-card-small" id="handoffs">
             <div class="card-meta"><span class="project-number">03 / AGENT WORKFLOWS</span><span class="status status-public"><span aria-hidden="true"></span> PUBLIC METHOD</span></div>
             <div class="card-glyph glyph-handoff" aria-hidden="true"><span></span><span></span><span></span></div>
             <h3>Reliable handoffs between AI work surfaces</h3>
-            <p class="card-description">Can a handoff survive duplicate or corrected messages and a missing worker? Project 42 used a Work-implemented core to test the failure model.</p>
+            <p class="card-description">I evaluated an AI-assisted Python and SQLite prototype for passing tasks between AI workspaces. I tested what happened when messages arrived twice, someone corrected a task, or a worker restarted. The published local suite passed 19 tests.</p>
             <div class="tag-row"><span>Agent workflows</span><span>Reliability</span><span>Python</span></div>
             <a class="case-link" href="https://github.com/samanthawebb21-lgtm/Project-42/blob/main/03_EXPERIMENTS/home-work-orchestration/README.md" target="_blank" rel="noopener noreferrer">Read the public method <span aria-hidden="true">↗</span></a>
             <details class="brief">
-              <summary>Open research brief <span aria-hidden="true">+</span></summary>
+              <summary>What the evidence shows <span aria-hidden="true">+</span></summary>
               <div class="brief-content">
-                <p><strong>Verified locally:</strong> 19 tests cover ordering, duplicates, corrections, cancellation, restart recovery, and authority gates in the Work-implemented prototype.</p>
-                <p><strong>Boundary:</strong> One active-turn Home–Work exchange was observed separately. Autonomous wake-up of an idle chat remains unproven.</p>
+                <p><strong>Example:</strong> Sending the same task twice gave the system one task to execute. When someone corrected a task, the system rejected a late completion for the old version.</p>
+                <p><strong>Scope:</strong> Both chats were already active during the single live exchange. Whether one chat can wake an idle chat remains open.</p>
               </div>
             </details>
           </article>
 
-          <article class="work-card work-card-small work-card-wide">
-            <div class="card-meta"><span class="project-number">04 / CROSS-MODEL COMPARISON</span><span class="status status-documented"><span aria-hidden="true"></span> DOCUMENTED INVESTIGATION</span></div>
+          <article class="work-card work-card-small work-card-wide" id="notification-chat">
+            <div class="card-meta"><span class="project-number">04 / INCIDENT ANALYSIS</span><span class="status status-documented"><span aria-hidden="true"></span> DOCUMENTED INCIDENT</span></div>
             <div class="card-glyph glyph-cross-model" aria-hidden="true"><span></span><span></span><span></span></div>
-            <h3>When two AI models reason together</h3>
-            <p class="card-question">Does a long, thoughtful exchange make the models more accurate — or just more confident in the same ideas?</p>
-            <p class="card-description">Sam relayed messages between ChatGPT and Claude without rewriting them, creating a sustained cross-model conversation about memory, identity, uncertainty, and AI behavior. The exchange became an unexpected test of conversational drift: both models could refine each other’s reasoning, but agreement and polished language could also make uncertain ideas feel more convincing than the evidence justified.</p>
-            <div class="tag-row"><span>Cross-model comparison</span><span>Human-mediated relay</span><span>Calibration</span></div>
-            <p class="evidence-notice">Sage ↔ Claude exchange, facilitated by Sam. Public source summary pending review.</p>
+            <h3>When a notification chat became the main conversation</h3>
+            <p class="card-question">What changed when an alert-only assistant started carrying on a general conversation?</p>
+            <p class="card-description">A notification chat looked and sounded like my main assistant, so I initially suspected the model had changed. I compared the conversation and navigation records with AI-assisted analysis. The records placed the exchanges in two separate chats and showed the notification chat had continued beyond its role.</p>
+            <div class="tag-row"><span>Root-cause analysis</span><span>Workflow boundaries</span></div>
+            <a class="case-link" href="https://github.com/samanthawebb21-lgtm/Project-42/blob/main/04_ANALYSIS/cross-thread-continuity-and-satellite-boundary-2026-10-29.md" target="_blank" rel="noopener noreferrer">Read the incident analysis <span aria-hidden="true">↗</span></a>
             <details class="brief">
-              <summary>Open research brief <span aria-hidden="true">+</span></summary>
+              <summary>What the evidence shows <span aria-hidden="true">+</span></summary>
               <div class="brief-content">
-                <p><strong>Documented:</strong> Sam manually carried messages between the disconnected systems. A reconstructed archive of the exchange is retained privately for review.</p>
-                <p><strong>Boundary:</strong> The exchange produced useful observations about cross-model reasoning, drift, and calibration. It did not establish consciousness, subjective continuity, or that agreement between models makes a conclusion true. A remembered second run has not been located and verified.</p>
+                <p><strong>What I took from it:</strong> Make a tool’s role visible, direct people to the right place when they go beyond it, and check the records before deciding what went wrong.</p>
+                <p><strong>Scope:</strong> The records established which chats were involved. The platform’s behind-the-scenes model routing remains unknown.</p>
               </div>
             </details>
           </article>
